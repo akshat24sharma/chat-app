@@ -1,180 +1,116 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import '../styles/AuthPages.css';
 
 export function LoginPage() {
-  // Get auth functions from context
   const { login, isLoading, error } = useAuth();
   const navigate = useNavigate();
 
-  // Form state
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
-
-    // Validate inputs
     if (!email || !password) {
       setFormError('Please fill in all fields');
       return;
     }
-
     try {
-      // Call login function from auth context
       await login(email, password);
-      // If successful, navigate to users list
       navigate('/users');
     } catch (err) {
-      // Error is handled by context, but we can show it here too
-      const errorMessage = err instanceof Error ? err.message : 'Login failed';
-      setFormError(errorMessage);
+      setFormError(err instanceof Error ? err.message : 'Login failed');
     }
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h1>Login to Chat</h1>
+    <div className="auth-shell">
+      <div className="auth-card">
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          {/* Email input */}
-          <div style={styles.formGroup}>
-            <label htmlFor="email">Email:</label>
-            <input
-              id="email"
-              type="email"
-              placeholder="john@example.com"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={isLoading}
-              style={styles.input}
-            />
+        {/* Brand */}
+        <div className="auth-brand">
+          <div className="auth-brand__mark">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
           </div>
+          <span className="auth-brand__name">Whisper</span>
+        </div>
 
-          {/* Password input */}
-          <div style={styles.formGroup}>
-            <label htmlFor="password">Password:</label>
-            <input
-              id="password"
-              type="password"
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={isLoading}
-              style={styles.input}
-            />
-          </div>
+        <h1 className="auth-title">Welcome back</h1>
+        <p className="auth-subtitle">A place for quiet, intentional connection.</p>
 
-          {/* Display errors */}
-          {(formError || error) && (
-            <div style={styles.error}>
-              {formError || error}
+        <form className="auth-form" onSubmit={handleSubmit}>
+
+          {/* Email */}
+          <div className="auth-field">
+            <label className="auth-label" htmlFor="email">Email address</label>
+            <div className="auth-input-wrap">
+              <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 7 10-7" /></svg>
+              <input
+                id="email"
+                className="auth-input"
+                type="email"
+                placeholder="you@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                disabled={isLoading}
+                autoComplete="email"
+              />
             </div>
+          </div>
+
+          {/* Password */}
+          <div className="auth-field">
+            <label className="auth-label" htmlFor="password">Password</label>
+            <div className="auth-input-wrap">
+              <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              <input
+                id="password"
+                className="auth-input has-toggle"
+                type={showPassword ? 'text' : 'password'}
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                disabled={isLoading}
+                autoComplete="current-password"
+              />
+              <button
+                type="button"
+                className="auth-eye-btn"
+                onClick={() => setShowPassword((v) => !v)}
+                tabIndex={-1}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? (
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" /><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" width="18" height="18"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Error */}
+          {(formError || error) && (
+            <div className="auth-error">{formError || error}</div>
           )}
 
-          {/* Submit button */}
-          <button
-            type="submit"
-            disabled={isLoading}
-            style={{
-              ...styles.button,
-              opacity: isLoading ? 0.6 : 1,
-              cursor: isLoading ? 'not-allowed' : 'pointer',
-            }}
-          >
-            {isLoading ? 'Logging in...' : 'Login'}
+          {/* Submit */}
+          <button type="submit" className="auth-submit" disabled={isLoading}>
+            {isLoading ? 'Signing in…' : 'Sign In'}
           </button>
         </form>
 
-        {/* Switch to register */}
-        <div style={styles.switchAuth}>
-          Don't have an account?{' '}
-          <button
-            onClick={() => navigate('/register')}
-            style={styles.linkButton}
-          >
-            Register here
-          </button>
+        <div className="auth-switch">
+          New here?{' '}
+          <button onClick={() => navigate('/register')}>Create an account</button>
         </div>
       </div>
     </div>
   );
 }
 
-// Styles (we can improve this later with CSS or Tailwind)
-const styles = {
-  container: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    minHeight: '100vh',
-    backgroundColor: '#f5f5f5',
-  } as React.CSSProperties,
-  
-  card: {
-    backgroundColor: 'white',
-    padding: '40px',
-    borderRadius: '8px',
-    boxShadow: '0 2px 10px rgba(0, 0, 0, 0.1)',
-    width: '100%',
-    maxWidth: '400px',
-  } as React.CSSProperties,
 
-  form: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '20px',
-  },
-
-  formGroup: {
-    display: 'flex',
-    flexDirection: 'column' as const,
-    gap: '8px',
-  },
-
-  input: {
-    padding: '10px 12px',
-    border: '1px solid #ddd',
-    borderRadius: '4px',
-    fontSize: '14px',
-    fontFamily: 'inherit',
-  } as React.CSSProperties,
-
-  button: {
-    padding: '12px',
-    backgroundColor: '#007bff',
-    color: 'white',
-    border: 'none',
-    borderRadius: '4px',
-    fontSize: '16px',
-    fontWeight: 'bold',
-    cursor: 'pointer',
-  } as React.CSSProperties,
-
-  error: {
-    padding: '12px',
-    backgroundColor: '#f8d7da',
-    color: '#721c24',
-    borderRadius: '4px',
-    fontSize: '14px',
-  } as React.CSSProperties,
-
-  switchAuth: {
-    textAlign: 'center' as const,
-    marginTop: '20px',
-    fontSize: '14px',
-  },
-
-  linkButton: {
-    background: 'none',
-    border: 'none',
-    color: '#007bff',
-    cursor: 'pointer',
-    textDecoration: 'underline',
-    fontSize: 'inherit',
-  } as React.CSSProperties,
-};

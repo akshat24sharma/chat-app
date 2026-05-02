@@ -94,18 +94,9 @@ export function ChatPage() {
     );
     wsRef.current = ws;
 
-    // ws.onopen = () => {
-    //   setIsConnected(true);
-
-    //   wsRef.current?.send(
-    //     JSON.stringify({
-    //       type: "join",
-    //       data: {
-    //         username: user?.username || user?.sender?.username || "Anonymous",
-    //       },
-    //     }),
-    //   );
-    // };
+    ws.onopen = () => {
+      setIsConnected(true);
+    };
 
     ws.onmessage = (event) => {
       try {
@@ -133,7 +124,7 @@ export function ChatPage() {
       console.error("WebSocket error:", error);
       setIsConnected(false);
     };
-  }, [scrollToBottom, user?.sender?.username]);
+  }, [scrollToBottom]);
 
   const sendMessage = async () => {
     if (!messageInput.trim() || !conversationId) return;
@@ -199,27 +190,45 @@ export function ChatPage() {
       <div className="chat-shell">
         <div className="chat-frame">
           <aside className="chat-rail">
-            <div className="chat-rail__brand">CH</div>
+            <div className="chat-rail__brand">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            </div>
             <div className="chat-rail__meta">conversation</div>
           </aside>
           <main className="chat-main">
             <header className="chat-header">
-              <div className="chat-header__identity">
-                <div className="chat-header__avatar">?</div>
-                <div className="chat-header__text">
-                  <h1>Conversation unavailable</h1>
-                  <p>
-                    Open the chat from the users list so the conversation
-                    context is available.
-                  </p>
+              <div className="chat-header__left">
+                <button
+                  className="chat-icon-btn chat-icon-btn--ghost"
+                  onClick={() => navigate("/users")}
+                  aria-label="Back to users"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6" />
+                  </svg>
+                </button>
+                <div className="chat-header__identity">
+                  <div className="chat-header__avatar">?</div>
+                  <div className="chat-header__text">
+                    <h1>Conversation unavailable</h1>
+                    <p>Open chat from people list</p>
+                  </div>
                 </div>
               </div>
-              <div className="chat-header__actions">
-                <button
-                  className="chat-back-button"
-                  onClick={() => navigate("/users")}
-                >
-                  Back to users
+
+              <div className="chat-header__icon-actions">
+                <button className="chat-icon-btn" type="button" aria-label="Search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" />
+                  </svg>
+                </button>
+                <button className="chat-icon-btn" type="button" aria-label="More options">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1.8" />
+                    <circle cx="12" cy="12" r="1.8" />
+                    <circle cx="12" cy="19" r="1.8" />
+                  </svg>
                 </button>
               </div>
             </header>
@@ -233,44 +242,74 @@ export function ChatPage() {
     <div className="chat-shell">
       <div className="chat-frame">
         <aside className="chat-rail">
-          <div className="chat-rail__brand">CH</div>
+          <div className="chat-rail__brand">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+          </div>
           <div className="chat-rail__meta">conversation</div>
         </aside>
 
         <main className="chat-main">
           <header className="chat-header">
-            <div className="chat-header__identity">
-              <div className="chat-header__avatar">
-                {selectedUser.name.slice(0, 1).toUpperCase()}
-              </div>
-              <div className="chat-header__text">
-                <h1>{selectedUser.name}</h1>
-                <p>
-                  @{selectedUser?.sender?.username} • conversation #
-                  {conversationId}
-                </p>
+            <div className="chat-header__left">
+              <button
+                className="chat-icon-btn chat-icon-btn--ghost"
+                onClick={() => navigate("/users")}
+                aria-label="Back to users"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+
+              <div className="chat-header__identity">
+                <div className="chat-header__avatar">
+                  {selectedUser.name.slice(0, 1).toUpperCase()}
+                </div>
+                <div className="chat-header__text">
+                  <h1>{selectedUser.name}</h1>
+                  <p>
+                    @{selectedUser?.sender?.username} • {isConnected ? "Online" : "Offline"}
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="chat-header__actions">
-              <button
-                className="chat-back-button"
-                onClick={() => navigate("/users")}
-              >
-                Back
-              </button>
+            <div className="chat-header__icon-actions">
               <span
                 className={`chat-status-pill${isConnected ? "" : " is-offline"}`}
               >
-                {isConnected
-                  ? `Online as ${user?.sender?.username}`
-                  : "Socket offline"}
+                {isConnected ? "ONLINE" : "OFFLINE"}
               </span>
               <button
-                className={`chat-header__button${isConnected ? " is-secondary" : ""}`}
-                onClick={isConnected ? disconnectWebSocket : connectWebSocket}
+                className="chat-icon-btn"
+                type="button"
+                aria-label="Search"
               >
-                {isConnected ? "Disconnect" : "Reconnect"}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M20 20l-3.5-3.5" />
+                </svg>
+              </button>
+              <button
+                className="chat-icon-btn"
+                type="button"
+                aria-label="Connection"
+                onClick={isConnected ? disconnectWebSocket : connectWebSocket}
+                title={isConnected ? "Disconnect" : "Reconnect"}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 10a15 15 0 0 1 18 0" />
+                  <path d="M6 14a10.5 10.5 0 0 1 12 0" />
+                  <path d="M9.5 18a6 6 0 0 1 5 0" />
+                  <circle cx="12" cy="20" r="1.2" />
+                </svg>
+              </button>
+              <button className="chat-icon-btn" type="button" aria-label="More options">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="5" r="1.8" />
+                  <circle cx="12" cy="12" r="1.8" />
+                  <circle cx="12" cy="19" r="1.8" />
+                </svg>
               </button>
             </div>
           </header>

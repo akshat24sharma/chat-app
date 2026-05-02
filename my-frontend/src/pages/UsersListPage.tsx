@@ -89,25 +89,57 @@ export function UsersListPage() {
   return (
     <div className="users-list-container">
       <div className="users-list-content">
-        <h1>Chats</h1>
-        <p className="current-user">
-          Logged in as <strong>{user?.sender?.username}</strong>
-        </p>
+        {/* Top bar */}
+        <div className="users-list-topbar">
+          <div className="users-list-brand">
+            <div className="users-list-brand__mark">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            </div>
+            <span className="users-list-brand__name">Whisper</span>
+          </div>
+          <div className="users-list-actions">
+            <button className="users-list-icon-btn" type="button" aria-label="Search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+            </button>
+            <button className="users-list-icon-btn" type="button" aria-label="Menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="5" r="1.8" />
+                <circle cx="12" cy="12" r="1.8" />
+                <circle cx="12" cy="19" r="1.8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="users-list-tabs" role="tablist" aria-label="Conversation categories">
+          <button type="button" className="users-list-tab">Chats</button>
+          <button type="button" className="users-list-tab is-active">People</button>
+          <button type="button" className="users-list-tab">Archive</button>
+        </div>
+
+        {/* Section label */}
+        <div className="users-list-section">
+          <h1>Recent Contacts</h1>
+          {user && (
+            <span className="current-user">
+              {user?.sender?.username || user?.username || user?.name}
+            </span>
+          )}
+        </div>
 
         {error && (
           <div className="error-message">
-            <p>Error: {error}</p>
+            {error}
           </div>
         )}
 
         {loading ? (
-          <div className="loading">
-            <p>Loading users...</p>
-          </div>
+          <div className="loading">Loading…</div>
         ) : users.length === 0 ? (
-          <div className="no-users">
-            <p>No other users available.</p>
-          </div>
+          <div className="no-users">No other users yet.</div>
         ) : (
           <div className="users-grid">
             {users.map((listedUser) => (

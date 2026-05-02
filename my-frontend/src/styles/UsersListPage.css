@@ -1,143 +1,291 @@
+/* ── Stitch "Whisper" design tokens ── */
+:root {
+  --w-bg:          #f7f9fb;
+  --w-surface:     #ffffff;
+  --w-primary:     #3c51c2;
+  --w-on-surface:  #191c1e;
+  --w-muted:       #454653;
+  --w-subtle:      #757685;
+  --w-outline:     #c5c5d5;
+  --w-hover:       #eceef0;
+  --w-error:       #ba1a1a;
+  --w-error-bg:    #ffdad6;
+}
+
+/* ── Shell ── */
 .users-list-container {
   min-height: 100vh;
-  padding: 24px;
+  background: var(--w-bg);
+  font-family: 'Manrope', system-ui, sans-serif;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  color: #111b21;
+  padding: 0;
 }
 
+/* ── Card ── */
 .users-list-content {
-  width: min(100%, 720px);
-  background: #fff;
-  border-radius: 18px;
-  padding: 24px;
+  width: min(100%, 480px);
+  min-height: 100vh;
+  background: var(--w-surface);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  box-shadow: 0 12px 32px rgba(17, 27, 33, 0.08);
+  gap: 0;
+  box-shadow: 1px 0 0 var(--w-outline), -1px 0 0 var(--w-outline);
 }
 
+/* ── Header ── */
 .users-list-content h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--w-on-surface);
 }
 
-.current-user {
-  margin: 0;
-  color: #667781;
-  font-size: 14px;
-}
-
-.current-user strong {
-  color: #128c7e;
-}
-
-.error-message {
-  background-color: #fff1f1;
-  border: 1px solid #ffd0d0;
-  color: #b42318;
-  padding: 15px;
-  border-radius: 16px;
-  text-align: center;
-}
-
-.loading {
-  text-align: center;
-  padding: 40px;
-  color: #667781;
-  font-size: 16px;
-}
-
-.no-users {
-  text-align: center;
-  padding: 40px;
-  color: #667781;
-  font-size: 16px;
-  background: rgba(17, 27, 33, 0.03);
-  border-radius: 20px;
-}
-
-.users-grid {
+/* ── Top bar ── */
+.users-list-topbar {
+  padding: 20px 20px 0;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.users-list-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.users-list-icon-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: var(--w-hover);
+  color: var(--w-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+
+.users-list-icon-btn:hover {
+  background: #dde3f8;
+}
+
+.users-list-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.users-list-brand {
+  display: flex;
+  align-items: center;
   gap: 10px;
 }
 
-.user-card {
-  background: white;
-  border-radius: 14px;
-  padding: 14px 16px;
-  border: 1px solid rgba(17, 27, 33, 0.08);
+.users-list-brand__mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--w-primary);
   display: grid;
-  grid-template-columns: auto 1fr;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.users-list-brand__mark svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.users-list-brand__name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--w-on-surface);
+}
+
+/* ── Current user pill ── */
+.current-user {
+  padding: 4px 12px;
+  background: #eef0fc;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--w-primary);
+  white-space: nowrap;
+}
+
+.users-list-tabs {
+  margin-top: 14px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.users-list-tab {
+  border: none;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: transparent;
+  color: var(--w-subtle);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.users-list-tab.is-active {
+  background: #eef0fc;
+  color: var(--w-primary);
+}
+
+.current-user strong {
+  font-weight: 700;
+}
+
+/* ── Section title ── */
+.users-list-section {
+  padding: 14px 20px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.users-list-section h1 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--w-subtle);
+}
+
+/* ── Status states ── */
+.error-message {
+  margin: 16px 20px;
+  padding: 14px 16px;
+  background: var(--w-error-bg);
+  color: var(--w-error);
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+.loading {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--w-subtle);
+  font-size: 14px;
+}
+
+.no-users {
+  padding: 48px 20px;
+  text-align: center;
+  color: var(--w-subtle);
+  font-size: 14px;
+}
+
+/* ── List ── */
+.users-grid {
+  display: flex;
+  flex-direction: column;
+  padding: 0 8px;
+}
+
+/* ── Row ── */
+.user-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
   gap: 14px;
   align-items: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  padding: 12px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
   cursor: pointer;
   text-align: left;
   width: 100%;
   font: inherit;
+  transition: background 0.14s;
+  color: var(--w-on-surface);
 }
 
 .user-card:hover {
-  background: #f7f8f8;
-  border-color: rgba(18, 140, 126, 0.28);
+  background: var(--w-hover);
 }
 
+/* ── Avatar ── */
 .user-avatar {
   width: 48px;
   height: 48px;
-  border-radius: 14px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-  color: white;
+  background: linear-gradient(135deg, #566bdc 0%, #3c51c2 100%);
+  color: #fff;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 18px;
+  flex-shrink: 0;
 }
 
+/* ── Info ── */
 .user-info {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .user-card h3 {
-  margin: 0 0 6px 0;
-  color: #111b21;
-  font-size: 18px;
+  margin: 0;
+  font-size: 15px;
   font-weight: 600;
+  color: var(--w-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .username {
-  color: #128c7e;
-  margin: 4px 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
+  color: var(--w-primary);
+  margin: 0;
 }
 
 .email {
-  color: #667781;
-  margin: 4px 0;
-  font-size: 13px;
-  word-break: break-all;
+  font-size: 12px;
+  color: var(--w-subtle);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .joined {
-  color: #8696a0;
-  margin: 8px 0 0 0;
-  font-size: 12px;
+  font-size: 11px;
+  color: var(--w-outline);
+  margin: 0;
 }
 
-@media (max-width: 768px) {
-  .users-list-container {
-    padding: 12px;
-  }
-
+/* ── Responsive ── */
+@media (max-width: 540px) {
   .users-list-content {
-    padding: 20px;
-  }
-
-  .users-list-container h1 {
-    font-size: 26px;
+    width: 100%;
+    box-shadow: none;
   }
 }
