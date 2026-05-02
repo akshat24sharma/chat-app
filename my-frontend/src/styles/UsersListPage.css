@@ -1,0 +1,143 @@
+.users-list-container {
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: #111b21;
+}
+
+.users-list-content {
+  width: min(100%, 720px);
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 32px rgba(17, 27, 33, 0.08);
+}
+
+.users-list-content h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.current-user {
+  margin: 0;
+  color: #667781;
+  font-size: 14px;
+}
+
+.current-user strong {
+  color: #128c7e;
+}
+
+.error-message {
+  background-color: #fff1f1;
+  border: 1px solid #ffd0d0;
+  color: #b42318;
+  padding: 15px;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #667781;
+  font-size: 16px;
+}
+
+.no-users {
+  text-align: center;
+  padding: 40px;
+  color: #667781;
+  font-size: 16px;
+  background: rgba(17, 27, 33, 0.03);
+  border-radius: 20px;
+}
+
+.users-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-card {
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(17, 27, 33, 0.08);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+}
+
+.user-card:hover {
+  background: #f7f8f8;
+  border-color: rgba(18, 140, 126, 0.28);
+}
+
+.user-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: white;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.user-info {
+  min-width: 0;
+}
+
+.user-card h3 {
+  margin: 0 0 6px 0;
+  color: #111b21;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.username {
+  color: #128c7e;
+  margin: 4px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.email {
+  color: #667781;
+  margin: 4px 0;
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.joined {
+  color: #8696a0;
+  margin: 8px 0 0 0;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .users-list-container {
+    padding: 12px;
+  }
+
+  .users-list-content {
+    padding: 20px;
+  }
+
+  .users-list-container h1 {
+    font-size: 26px;
+  }
+}

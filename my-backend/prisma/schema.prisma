@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// USER - One entry per registered user
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  username  String   @unique
+  name      String
+  password  String // hashed password
+  createdAt DateTime @default(now())
+
+  // RELATIONSHIPS: What can we access from a User?
+  // A user can be in many conversations (through ConversationMember)
+  conversationMembers ConversationMember[]
+
+  // A user can send many messages
+  messages Message[]
+}
+
+// CONVERSATION - One entry per chat (1:1 or group)
+model Conversation {
+  id        Int      @id @default(autoincrement())
+  name      String? // Optional: "Team Chat" or null for 1:1
+  type      String // "private" (1:1) or "group"
+  createdAt DateTime @default(now())
+
+  // RELATIONSHIPS: What can we access from a Conversation?
+  // A conversation has many members
+  members ConversationMember[]
+
+  // A conversation has many messages
+  messages Message[]
+}
+
+// CONVERSATION MEMBER - Join table: links Users to Conversations
+// Why? A user is in MANY conversations, a conversation has MANY users
+model ConversationMember {
+  id             Int       @id @default(autoincrement())
+  conversationId Int
+  userId         Int
+  joinedAt       DateTime  @default(now())
+  lastReadAt     DateTime? // When did user last read messages?
+
+  // RELATIONSHIPS: Connect back to the tables
+  // this fields tells us that this is the conversation Id of the user, and references the id field in the Conversation table
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  user User @relation(fields: [userId], references: [id])
+
+  // CONSTRAINT: A user can't join same conversation twice
+  @@unique([conversationId, userId])
+}
+
+// MESSAGE - One entry per chat message
+model Message {
+  id             Int      @id @default(autoincrement())
+  conversationId Int
+  userId         Int
+  content        String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  isDeleted      Boolean  @default(false) // Mark deleted, don't actually delete
+
+  // RELATIONSHIPS: Connect to Conversation and User
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  sender User @relation(fields: [userId], references: [id])
+
+  // INDEXES: Speed up common queries
+  @@index([conversationId]) // "Show me all messages in this conversation"
+  @@index([userId]) // "Show me all messages from this user"
+}
